@@ -168,3 +168,32 @@ class Solution{
             }
         }
     }
+
+13 Make a Distinct Digit Array
+import java.util.*;
+public class Main{
+    public static Set<Integer> duplicate(int arr[]){
+        ArrayList<Integer> list = new ArrayList<>();
+        for(int num : arr){
+            String s = String.valueOf(num);
+            for(int i = 0; i<s.length(); i++){
+                int digit = s.charAt(i) - '0'; 
+                list.add(digit);
+            }
+        }
+        int result[] = new int[list.size()];
+        for(int i = 0; i<list.size(); i++){
+            result[i]=list.get(i);
+        }
+        Set<Integer> set = new HashSet<>();
+        for(int num : result){
+            set.add(num);
+        }
+        return set;
+    }
+	public static void main(String[] args) {
+	    int arr[] = {11,22,4,5};
+		Set<Integer> finalSet = duplicate(arr);
+		System.out.println(finalSet);
+	}
+}
