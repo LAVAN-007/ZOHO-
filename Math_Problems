@@ -1,0 +1,152 @@
+1 Odd or Even
+class Solution {
+    static boolean isEven(int n) {
+        return (n%2==0)? true : false ;
+        
+    }
+}
+
+2 Count Digits that Divide
+class Solution {
+    static int evenlyDivides(int n) {
+        int count = 0;
+        int temp = n;
+        while(n!=0){
+            int x = n%10;
+            
+            if(x!=0 && temp%x == 0){
+                count++;
+            }
+        n/=10;
+        }
+        return count;
+    }
+}
+
+3 Reverse digits
+class Solution {
+    public int reverseDigits(int n) {
+        int rev = 0;
+        while(n>0){
+           int x = n%10;
+           rev = rev*10+x;
+           n/=10;
+        }
+        return rev;
+    }
+}
+
+4 Raise to Power of Its Own Reverse
+class Solution {
+    public int reverseExponentiation(int n) {
+        int rev = 0;
+        int temp = n;
+        while(n!=0){
+            int x = n%10;
+            rev = rev*10+x;
+            n/=10;
+        }
+        int result = (int)Math.pow(temp, rev);
+        return result;
+    }
+}
+
+5 GCD of two numbers
+class Solution {
+    public static int gcd(int a, int b) {
+        while(b!=0){
+            int temp = b;
+            b  = a%b;
+            a = temp;
+        }   
+        return a;
+    }
+}
+
+6 Print all Divisors of a number
+import java.util.List;
+import java.util.ArrayList;
+public class Solution{
+    public static List< Integer > printDivisors(int n) {
+        ArrayList<Integer> list = new ArrayList<>();
+        for(int i = 1; i<=n; i++){
+            if(n%i==0){
+                list.add(i);
+            }
+        }
+        return list;
+    }
+}
+
+7 Prime Number
+class Solution {
+    static boolean isPrime(int n) {
+        if(n<=1){
+            return false;
+        }
+        for(int i = 2; i<n; i++){
+            if(n%i==0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+8 Armstrong Numbers
+class Solution {
+    static boolean armstrongNumber(int n) {
+        int orign = n;
+        int sum = 0;
+        while(n!=0){
+            int x = n%10;
+            sum+=x*x*x;
+            n/=10;
+        }
+        return (sum==orign);
+    }
+}
+
+9 Palindrome Number
+class Solution {
+    public boolean isPalindrome(int n) {
+        int orign = n;
+        int rev = 0;
+        while(n!=0){
+            int x = n%10;
+            rev = rev*10+x;
+            n/=10;
+        }
+        return (rev==orign);
+    }
+}
+
+10 Square Root
+class Solution {
+    int floorSqrt(int n) {
+        int res = 1;
+        while(res*res <= n){
+            res++;
+        }
+        return res -1;
+    }
+}
+
+11 Perfect Numbers
+class Solution {
+    static boolean isPerfect(int n) {
+        int sum = 1;
+        if(n<=1){
+            return false;
+        }
+        for(int i = 2; i*i<=n; i++){
+            if(n%i==0){
+                sum+=i;
+                if (i * i != n) {
+                    sum += (n / i);
+                }    
+            }
+        }
+        return (sum==n);
+    }
+}
